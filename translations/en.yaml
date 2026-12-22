@@ -1,0 +1,27 @@
+configuration:
+  hostname:
+    name: Public hostname
+    description: DNS-only hostname used by the vehicle, without scheme or port.
+  certfile:
+    name: TLS full chain
+    description: Public server certificate and intermediates in /ssl.
+  keyfile:
+    name: TLS private key
+    description: Matching, protected server key filename in /ssl.
+  ca_file:
+    name: Public CA bundle
+    description: Trust chain used by Tesla Service for the signed vehicle configuration.
+  mqtt_host:
+    name: MQTT broker hostname
+    description: Internal broker hostname or IP; never expose this broker to the internet.
+  mqtt_port:
+    name: MQTT broker port
+    description: Local MQTT port, normally 1883.
+  mqtt_username:
+    name: MQTT publisher username
+    description: Dedicated authenticated broker account with write access to tesla/telemetry/#.
+  mqtt_password:
+    name: MQTT publisher password
+    description: Password for the dedicated receiver account.
+network:
+  8443/tcp: Vehicle mTLS receiver (forward external TCP 443 to this host port).
